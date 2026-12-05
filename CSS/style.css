@@ -3651,3 +3651,1292 @@ p {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   FUTURISTIC PORTFOLIO — VISUAL UPGRADE 01
+========================================== */
+
+:root {
+    --background: #070611;
+    --primary: #a855f7;
+    --secondary: #c084fc;
+    --neon-blue: #7c3aed;
+    --glass: rgba(22, 15, 38, 0.72);
+    --glass-border: rgba(168, 85, 247, 0.25);
+}
+
+/* Premium background */
+body {
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(126, 34, 206, 0.13), transparent 35%),
+        radial-gradient(ellipse at 85% 35%, rgba(88, 28, 135, 0.12), transparent 35%),
+        #070611;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Smooth navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+.header {
+    z-index: 1000;
+    background: rgba(7, 6, 17, 0.78);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.18);
+    transition: background 0.3s ease;
+}
+
+.nav-links a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a855f7, #7c3aed);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Premium gradient buttons */
+.primary-btn,
+.nav-button,
+.contact-main-btn {
+    background: linear-gradient(110deg, #7c3aed, #a855f7, #c084fc);
+    background-size: 200% 200%;
+    box-shadow: 0 5px 25px rgba(168, 85, 247, 0.2);
+    transition: all 0.35s ease;
+}
+
+.primary-btn:hover,
+.nav-button:hover,
+.contact-main-btn:hover {
+    background-position: 100% 50%;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.4);
+}
+
+.secondary-btn {
+    background: rgba(168, 85, 247, 0.05);
+    backdrop-filter: blur(10px);
+    transition: all 0.35s ease;
+}
+
+/* Glassmorphism cards */
+.about-card,
+.skill-card,
+.project-card,
+.experience-card,
+.achievement-card,
+.interest-item,
+.contact-card {
+    background: linear-gradient(
+        145deg,
+        rgba(30, 20, 48, 0.88),
+        rgba(15, 11, 28, 0.92)
+    );
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Neon hover effects */
+.about-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.achievement-card:hover,
+.interest-item:hover,
+.contact-card:hover {
+    border-color: rgba(192, 132, 252, 0.8);
+    box-shadow:
+        0 10px 35px rgba(124, 58, 237, 0.15),
+        0 0 25px rgba(168, 85, 247, 0.12);
+}
+
+/* Project card light sweep */
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(192, 132, 252, 0.07),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.project-card:hover::before {
+    left: 150%;
+}
+
+/* Glowing profile frame */
+.image-frame {
+    border: 2px solid transparent;
+    background:
+        linear-gradient(#151020, #151020) padding-box,
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #c084fc,
+            #6d28d9,
+            #a855f7
+        ) border-box;
+    box-shadow:
+        0 0 25px rgba(168, 85, 247, 0.3),
+        0 0 70px rgba(124, 58, 237, 0.16);
+}
+
+/* Animated section headings */
+.section-heading h2 span,
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #a855f7,
+        #e9d5ff,
+        #9333ea
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 5s linear infinite;
+}
+
+@keyframes gradientText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Neon social icons */
+.social-links a,
+.footer-icons a {
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover,
+.footer-icons a:hover {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.5),
+        0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+/* Skill tag interaction */
+.skill-tags span,
+.project-tags span {
+    transition: all 0.3s ease;
+}
+
+.skill-tags span:hover,
+.project-tags span:hover {
+    border-color: #c084fc;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Better selection color */
+::selection {
+    color: white;
+    background: #7c3aed;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* FUTURISTIC 3D ANIMATED BACKGROUND */
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(128, 0, 255, 0.15), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(75, 0, 150, 0.18), transparent 35%),
+        #050508;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.25;
+    background-image:
+        linear-gradient(rgba(150, 70, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 70, 255, 0.12) 1px, transparent 1px);
+    background-size: 55px 55px;
+    transform: perspective(700px) rotateX(55deg) scale(1.8);
+    transform-origin: center bottom;
+    animation: gridMove 18s linear infinite;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 55px; }
+}
+
+/* FLOATING 3D GLOWING ORBS */
+body::after {
+    content: "";
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    top: 20%;
+    right: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+        circle at 35% 35%,
+        rgba(210, 150, 255, 0.35),
+        rgba(130, 30, 255, 0.12) 40%,
+        transparent 70%
+    );
+    filter: blur(12px);
+    animation: orbFloat 10s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.9);
+    }
+    100% {
+        transform: translate3d(-180px, 120px, 0) scale(1.3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+/* 3D HOLOGRAPHIC PROFILE EFFECT */
+.hero-image {
+    position: relative;
+    perspective: 1200px;
+    isolation: isolate;
+}
+
+.image-frame {
+    position: relative;
+    z-index: 2;
+    transform-style: preserve-3d;
+    box-shadow:
+        0 0 25px rgba(160, 70, 255, 0.35),
+        0 0 65px rgba(130, 40, 255, 0.2);
+}
+
+/* First rotating orbit */
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    top: 50%;
+    left: 50%;
+    border: 2px solid rgba(180, 90, 255, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(70deg);
+    box-shadow: 0 0 18px #a855f7;
+    animation: orbitOne 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Second rotating orbit */
+.hero-image::after {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    top: 50%;
+    left: 50%;
+    border: 1px dashed rgba(190, 120, 255, 0.7);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateY(65deg);
+    animation: orbitTwo 12s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes orbitOne {
+    from {
+        transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg);
+    }
+}
+
+@keyframes orbitTwo {
+    from {
+        transform: translate(-50%, -50%) rotateY(65deg) rotateZ(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotateY(65deg) rotateZ(-360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-image::before {
+        width: 280px;
+        height: 280px;
+    }
+
+    .hero-image::after {
+        width: 320px;
+        height: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-image::before,
+    .hero-image::after {
+        animation: none;
+    }
+}
+
+/* FIX: MAKE 3D ORBIT RINGS VISIBLE */
+.hero-image {
+    position: relative !important;
+    overflow: visible !important;
+    isolation: isolate;
+}
+
+.hero-image::before,
+.hero-image::after {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+}
+
+.hero-image::before {
+    width: 370px !important;
+    height: 370px !important;
+    border: 2px solid rgba(190, 100, 255, 0.9) !important;
+    box-shadow:
+        0 0 12px #a855f7,
+        0 0 30px rgba(168, 85, 247, 0.6) !important;
+}
+
+.hero-image::after {
+    width: 420px !important;
+    height: 420px !important;
+    border: 2px dashed rgba(210, 160, 255, 0.85) !important;
+}
+
+/* =====================================
+   3D AI HOLOGRAPHIC PROFILE EXPERIENCE
+===================================== */
+
+.hero-image {
+    position: relative !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    isolation: isolate;
+    min-height: 520px;
+    overflow: visible !important;
+}
+
+/* Disable previous pseudo-element rings */
+.hero-image::before,
+.hero-image::after {
+    display: none !important;
+}
+
+/* Main profile card */
+.image-frame {
+    position: relative !important;
+    z-index: 5;
+    width: 245px;
+    height: 305px;
+    overflow: hidden;
+    border: 2px solid rgba(190, 120, 255, 0.9);
+    border-radius: 24px;
+    transform-style: preserve-3d;
+    animation: hologramFloat 5s ease-in-out infinite;
+    box-shadow:
+        0 0 20px rgba(168, 85, 247, 0.6),
+        0 0 60px rgba(168, 85, 247, 0.25),
+        inset 0 0 25px rgba(168, 85, 247, 0.15);
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Floating profile animation */
+@keyframes hologramFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-5deg);
+    }
+    50% {
+        transform: translateY(-15px) rotateY(5deg);
+    }
+}
+
+/* Scanning laser */
+.profile-scan {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 6;
+    background: #d8a5ff;
+    box-shadow: 0 0 15px #a855f7, 0 0 30px #a855f7;
+    animation: scanMove 4s linear infinite;
+}
+
+@keyframes scanMove {
+    from { top: -5%; }
+    to { top: 105%; }
+}
+
+/* Profile label */
+.profile-label {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 15px;
+    border: 1px solid rgba(210, 160, 255, 0.6);
+    border-radius: 30px;
+    background: rgba(15, 5, 30, 0.85);
+    color: #e8caff;
+    font-size: 10px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    z-index: 7;
+}
+
+/* 3D Orbit rings */
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid rgba(185, 110, 255, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.orbit-one {
+    width: 340px;
+    height: 340px;
+    transform: translate(-50%, -50%) rotateX(68deg);
+    animation: orbitRotateOne 8s linear infinite;
+}
+
+.orbit-two {
+    width: 400px;
+    height: 400px;
+    border-style: dashed;
+    transform: translate(-50%, -50%) rotateY(68deg);
+    animation: orbitRotateTwo 12s linear infinite;
+}
+
+.orbit-three {
+    width: 310px;
+    height: 310px;
+    border-color: rgba(130, 70, 255, 0.5);
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(25deg);
+    animation: orbitRotateThree 10s linear infinite;
+}
+
+@keyframes orbitRotateOne {
+    from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg); }
+    to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes orbitRotateTwo {
+    from { transform: translate(-50%, -50%) rotateY(68deg) rotateZ(0deg); }
+    to { transform: translate(-50%, -50%) rotateY(68deg) rotateZ(-360deg); }
+}
+
+@keyframes orbitRotateThree {
+    from { transform: translate(-50%, -50%) rotateX(75deg) rotateY(25deg) rotateZ(0deg); }
+    to { transform: translate(-50%, -50%) rotateX(75deg) rotateY(25deg) rotateZ(360deg); }
+}
+
+/* Orbit glowing dots */
+.orbit-dot {
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #e5baff;
+    box-shadow: 0 0 12px #c084fc, 0 0 25px #a855f7;
+}
+
+/* Floating technology badges */
+.tech-float {
+    position: absolute;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid rgba(190, 120, 255, 0.5);
+    border-radius: 14px;
+    background: rgba(20, 10, 35, 0.88);
+    color: #f1ddff;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    animation: techFloat 4s ease-in-out infinite;
+}
+
+.tech-float i {
+    color: #c084fc;
+    font-size: 20px;
+}
+
+.tech-python {
+    top: 16%;
+    left: 0;
+    animation-delay: 0s;
+}
+
+.tech-ai {
+    top: 48%;
+    right: -8%;
+    animation-delay: 1s;
+}
+
+.tech-code {
+    bottom: 13%;
+    left: 2%;
+    animation-delay: 2s;
+}
+
+@keyframes techFloat {
+    0%, 100% { transform: translateY(0) translateZ(20px); }
+    50% { transform: translateY(-13px) translateZ(35px); }
+}
+
+/* Holographic platform */
+.holo-platform {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    width: 310px;
+    height: 65px;
+    border: 2px solid rgba(168, 85, 247, 0.7);
+    border-radius: 50%;
+    transform: translateX(-50%) rotateX(70deg);
+    background: radial-gradient(
+        ellipse,
+        rgba(168, 85, 247, 0.3),
+        transparent 70%
+    );
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.45);
+    animation: platformPulse 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes platformPulse {
+    0%, 100% { opacity: 0.5; scale: 0.95; }
+    50% { opacity: 1; scale: 1.08; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hero-image {
+        min-height: 460px;
+    }
+
+    .image-frame {
+        width: 210px;
+        height: 265px;
+    }
+
+    .orbit-one {
+        width: 280px;
+        height: 280px;
+    }
+
+    .orbit-two {
+        width: 320px;
+        height: 320px;
+    }
+
+    .orbit-three {
+        width: 260px;
+        height: 260px;
+    }
+
+    .tech-float {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .tech-python { left: 0; }
+    .tech-ai { right: 0; }
+    .tech-code { left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-frame,
+    .profile-scan,
+    .orbit,
+    .tech-float,
+    .holo-platform {
+        animation: none !important;
+    }
+}
+
+/* =====================================
+   3D ROTATING TECHNOLOGY SPHERE
+===================================== */
+
+.hero-image {
+    overflow: visible !important;
+}
+
+.tech-sphere {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 440px;
+    height: 440px;
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Sphere center glow */
+.sphere-core {
+    position: absolute;
+    inset: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, 0.25),
+        rgba(80, 20, 150, 0.08),
+        transparent 70%
+    );
+    box-shadow: 0 0 50px rgba(168, 85, 247, 0.25);
+}
+
+/* Three rotating orbital rings */
+.sphere-ring {
+    position: absolute;
+    inset: 50%;
+    border: 1px solid rgba(192, 132, 252, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+.sphere-ring-one {
+    width: 390px;
+    height: 160px;
+    margin: -80px 0 0 -195px;
+    animation: sphereSpinOne 8s linear infinite;
+}
+
+.sphere-ring-two {
+    width: 390px;
+    height: 160px;
+    margin: -80px 0 0 -195px;
+    animation: sphereSpinTwo 10s linear infinite;
+}
+
+.sphere-ring-three {
+    width: 220px;
+    height: 390px;
+    margin: -195px 0 0 -110px;
+    animation: sphereSpinThree 12s linear infinite;
+}
+
+@keyframes sphereSpinOne {
+    from { transform: rotateX(70deg) rotateZ(0deg); }
+    to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+@keyframes sphereSpinTwo {
+    from { transform: rotateY(70deg) rotateZ(0deg); }
+    to { transform: rotateY(70deg) rotateZ(360deg); }
+}
+
+@keyframes sphereSpinThree {
+    from { transform: rotateY(70deg) rotateX(0deg); }
+    to { transform: rotateY(70deg) rotateX(360deg); }
+}
+
+/* Technology icon bubbles */
+.sphere-tech {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(192, 132, 252, 0.8);
+    border-radius: 15px;
+    background: rgba(20, 8, 40, 0.95);
+    color: #d8b4fe;
+    font-size: 23px;
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.5),
+        inset 0 0 12px rgba(168, 85, 247, 0.15);
+    animation: sphereIconFloat 4s ease-in-out infinite;
+}
+
+.sphere-python {
+    top: 8%;
+    left: 45%;
+}
+
+.sphere-react {
+    top: 35%;
+    right: 0;
+    animation-delay: 0.7s;
+}
+
+.sphere-code {
+    bottom: 8%;
+    left: 45%;
+    animation-delay: 1.4s;
+}
+
+.sphere-ai {
+    top: 35%;
+    left: 0;
+    animation-delay: 2.1s;
+}
+
+.sphere-database {
+    bottom: 18%;
+    right: 10%;
+    animation-delay: 2.8s;
+}
+
+@keyframes sphereIconFloat {
+    0%, 100% {
+        transform: translateY(0) translateZ(20px);
+    }
+    50% {
+        transform: translateY(-12px) translateZ(40px);
+    }
+}
+
+/* Keep profile photo above sphere rings */
+.image-frame {
+    z-index: 5 !important;
+}
+
+@media (max-width: 600px) {
+    .tech-sphere {
+        width: 340px;
+        height: 340px;
+    }
+
+    .sphere-ring-one,
+    .sphere-ring-two {
+        width: 310px;
+        height: 130px;
+        margin: -65px 0 0 -155px;
+    }
+
+    .sphere-ring-three {
+        width: 180px;
+        height: 310px;
+        margin: -155px 0 0 -90px;
+    }
+
+    .sphere-tech {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sphere-ring,
+    .sphere-tech {
+        animation: none !important;
+    }
+}
+
+/* INTERACTIVE 3D SPHERE PARALLAX */
+
+.tech-sphere {
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+    transform:
+        translate(-50%, -50%)
+        rotateX(var(--sphere-rotate-x, 0deg))
+        rotateY(var(--sphere-rotate-y, 0deg));
+}
+
+.tech-sphere .sphere-core {
+    transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-sphere {
+        transition: none;
+    }
+}
+/* IMPROVE PROFILE SCANNING LASER */
+.profile-scan {
+    top: auto !important;
+    bottom: 0 !important;
+    animation: scanBottom 4s ease-in-out infinite !important;
+    opacity: 0.75;
+}
+
+@keyframes scanBottom {
+    0%, 100% {
+        bottom: 5% !important;
+        opacity: 0.3;
+    }
+    50% {
+        bottom: 25% !important;
+        opacity: 0.9;
+    }
+}
+
+/* =====================================
+   FUTURISTIC HERO ENTRANCE ANIMATIONS
+===================================== */
+
+.hero-content .welcome {
+    animation: heroFadeUp 0.9s ease both;
+}
+
+.hero-content h1 {
+    animation: heroNameReveal 1.2s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: 0.2s;
+}
+
+.hero-content h1 span {
+    background: linear-gradient(
+        90deg,
+        #c084fc,
+        #ffffff,
+        #a855f7,
+        #c084fc
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameGradient 5s linear infinite;
+}
+
+.hero-content h2 {
+    animation: heroFadeUp 1s ease both;
+    animation-delay: 0.5s;
+}
+
+.hero-content .description {
+    animation: heroFadeUp 1s ease both;
+    animation-delay: 0.7s;
+}
+
+.hero-buttons a {
+    opacity: 0;
+    animation: heroButtonReveal 0.7s ease forwards;
+}
+
+.hero-buttons a:nth-child(1) {
+    animation-delay: 0.9s;
+}
+
+.hero-buttons a:nth-child(2) {
+    animation-delay: 1.1s;
+}
+
+.hero-buttons a:nth-child(3) {
+    animation-delay: 1.3s;
+}
+
+.social-links a {
+    opacity: 0;
+    animation: socialReveal 0.6s ease forwards;
+}
+
+.social-links a:nth-child(1) { animation-delay: 1.4s; }
+.social-links a:nth-child(2) { animation-delay: 1.6s; }
+.social-links a:nth-child(3) { animation-delay: 1.8s; }
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes heroNameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.95);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes nameGradient {
+    to { background-position: 250% center; }
+}
+
+@keyframes heroButtonReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes socialReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content .welcome,
+    .hero-content h1,
+    .hero-content h1 span,
+    .hero-content h2,
+    .hero-content .description,
+    .hero-buttons a,
+    .social-links a {
+        animation: none !important;
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+/* =====================================
+   MOBILE PORTFOLIO OPTIMIZATION
+===================================== */
+
+@media (max-width: 600px) {
+
+    /* Navigation */
+    .navbar {
+        padding: 14px 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    /* Hero layout */
+    .hero {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+        padding: 55px 20px 20px;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 8vw, 43px);
+        line-height: 1.2;
+    }
+
+    .hero-content h2 {
+        font-size: clamp(19px, 5vw, 24px);
+    }
+
+    .hero-content .description {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        font-size: 13px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    /* 3D profile area */
+    .hero-image {
+        width: 100%;
+        min-height: 430px;
+        margin: 0 auto;
+        overflow: visible !important;
+    }
+
+    .image-frame {
+        width: 190px;
+        height: 245px;
+    }
+
+    .tech-sphere {
+        transform:
+            translate(-50%, -50%)
+            scale(0.78)
+            rotateX(var(--sphere-rotate-x, 0deg))
+            rotateY(var(--sphere-rotate-y, 0deg));
+    }
+
+    .tech-float {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    .floating-badge {
+        font-size: 10px;
+    }
+
+    /* Prevent horizontal scrolling */
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* =====================================
+   PREMIUM MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        padding: 16px 20px;
+    }
+
+    .navbar .logo {
+        order: 1;
+        font-size: 22px;
+    }
+
+    .mobile-menu-toggle {
+        order: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        border: 1px solid rgba(168, 85, 247, 0.7);
+        border-radius: 12px;
+        background: rgba(168, 85, 247, 0.12);
+        color: #d8b4fe;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    }
+
+    .mobile-menu-toggle:active {
+        transform: scale(0.94);
+        background: rgba(168, 85, 247, 0.3);
+    }
+
+    .navbar .nav-links {
+        order: 3;
+        display: none !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 5px;
+        margin-top: 15px;
+        padding: 12px;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 15px;
+        background: rgba(15, 8, 30, 0.97);
+        box-shadow: 0 10px 30px rgba(120, 40, 200, 0.2);
+    }
+
+    .navbar .nav-links.active {
+        display: flex !important;
+    }
+
+    .navbar .nav-links a {
+        display: block;
+        padding: 12px 15px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .navbar .nav-links a:hover {
+        background: rgba(168, 85, 247, 0.15);
+        color: #d8b4fe;
+    }
+
+    .navbar .nav-button {
+        display: none !important;
+    }
+}
+
+/* Hide hamburger on desktop */
+@media (min-width: 601px) {
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+}
+
+/* MOBILE HAMBURGER MENU */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(180, 100, 255, 0.5);
+    color: #ffffff;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(160, 70, 255, 0.15);
+    box-shadow: 0 0 15px rgba(160, 70, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        position: relative;
+        justify-content: space-between;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        background: #100b19;
+        border: 1px solid rgba(180, 100, 255, 0.35);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 13px 16px;
+    }
+
+    .nav-links li a:hover {
+        background: rgba(160, 70, 255, 0.15);
+        border-radius: 8px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+}
